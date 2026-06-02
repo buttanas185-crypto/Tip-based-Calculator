@@ -1,0 +1,200 @@
+:root {
+    --primary-color: #26c2ae;
+    --dark-green: #00474b;
+    --dark-grayish-cyan: #5e7a7d;
+    --light-grayish-cyan: #c5e4e7;
+    --very-light-grayish-cyan: #f3f9fa;
+    --white: #ffffff;
+    --error-color: #e17457;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Mono', monospace, sans-serif;
+}
+
+body {
+    background-color: var(--light-grayish-cyan);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.calculator-container {
+    background-color: var(--white);
+    padding: 32px;
+    border-radius: 25px;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 40px;
+    max-width: 920px;
+    width: 100%;
+}
+
+.input-section, .display-section {
+    flex: 1;
+}
+
+.input-group {
+    margin-bottom: 32px;
+}
+
+.input-group:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    color: var(--dark-grayish-cyan);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.label-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#error-msg {
+    color: var(--error-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.error-hidden {
+    display: none;
+}
+
+.error-input {
+    outline: 2px solid var(--error-color) !important;
+}
+
+input[type="number"] {
+    width: 100%;
+    background-color: var(--very-light-grayish-cyan);
+    border: none;
+    outline: none;
+    padding: 12px 16px;
+    border-radius: 5px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark-green);
+    text-align: right;
+    cursor: pointer;
+}
+
+input[type="number"]:focus {
+    outline: 2px solid var(--primary-color);
+}
+
+/* Tip Grid Button Layout */
+.tip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.tip-btn {
+    background-color: var(--dark-green);
+    color: var(--white);
+    border: none;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tip-btn:hover {
+    background-color: var(--light-grayish-cyan);
+    color: var(--dark-green);
+}
+
+.tip-btn.active {
+    background-color: var(--primary-color);
+    color: var(--dark-green);
+}
+
+#custom-tip {
+    font-size: 20px;
+    padding: 12px;
+}
+
+/* Right Side Display Box */
+.display-section {
+    background-color: var(--dark-green);
+    border-radius: 15px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.result-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.result-label .title {
+    display: block;
+    color: var(--white);
+    font-weight: 700;
+}
+
+.result-label .subtitle {
+    color: var(--dark-grayish-cyan);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.amount {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+#reset-btn {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--dark-green);
+    border: none;
+    padding: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#reset-btn:disabled {
+    background-color: #0d686d;
+    color: #00474b;
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#reset-btn:not(:disabled):hover {
+    background-color: var(--light-grayish-cyan);
+}
+
+/* Responsive Design for Mobile Devices */
+@media (max-width: 768px) {
+    .calculator-container {
+        flex-direction: column;
+        padding: 24px;
+    }
+    .tip-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .amount {
+        font-size: 32px;
+    }
+}
